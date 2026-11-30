@@ -1,0 +1,25 @@
+class Solution {
+public:
+    vector<vector<int>> modifiedMatrix(vector<vector<int>>& matrix) {
+        vector<vector<int>>ans=matrix;
+        int n=matrix.size();
+        int m=matrix[0].size();
+        vector<int>max_val(m);
+        for(int i=0;i<m;i++){
+            int val=INT_MIN;
+            for(int j=0;j<n;j++){
+                val=max(val,matrix[j][i]);
+            }
+            max_val[i]=val;
+        }
+        for(int i=0;i<m;i++){
+            for(int j=0;j<n;j++){
+                if(matrix[j][i]==-1){
+                    ans[j][i]=max_val[i];
+                }
+            }
+        }
+        return ans;
+
+    }
+};
