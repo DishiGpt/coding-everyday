@@ -1,0 +1,76 @@
+
+class NeighborSum {
+public:
+    vector<vector<int>> grid;
+    vector<vector<int>> pos;
+
+    NeighborSum(vector<vector<int>>& grid) {
+        this->grid = grid;
+
+        int n = grid.size();
+        pos.resize(n * n, vector<int>(2));
+
+        for(int i = 0; i < n; i++) {
+            for(int j = 0; j < n; j++) {
+                int val = grid[i][j];
+
+                pos[val][0] = i;
+                pos[val][1] = j;
+            }
+        }
+    }
+
+    int adjacentSum(int value) {
+        int n = grid.size();
+
+        int i = pos[value][0];
+        int j = pos[value][1];
+
+        int sum = 0;
+
+        // Top
+        if(i - 1 >= 0)
+            sum += grid[i - 1][j];
+
+        // Bottom
+        if(i + 1 < n)
+            sum += grid[i + 1][j];
+
+        // Left
+        if(j - 1 >= 0)
+            sum += grid[i][j - 1];
+
+        // Right
+        if(j + 1 < n)
+            sum += grid[i][j + 1];
+
+        return sum;
+    }
+
+    int diagonalSum(int value) {
+        int n = grid.size();
+
+        int i = pos[value][0];
+        int j = pos[value][1];
+
+        int sum = 0;
+
+        // Top-left
+        if(i - 1 >= 0 && j - 1 >= 0)
+            sum += grid[i - 1][j - 1];
+
+        // Top-right
+        if(i - 1 >= 0 && j + 1 < n)
+            sum += grid[i - 1][j + 1];
+
+        // Bottom-left
+        if(i + 1 < n && j - 1 >= 0)
+            sum += grid[i + 1][j - 1];
+
+        // Bottom-right
+        if(i + 1 < n && j + 1 < n)
+            sum += grid[i + 1][j + 1];
+
+        return sum;
+    }
+};
