@@ -1,0 +1,19 @@
+class Solution {
+public:
+    int winningPlayerCount(int n, vector<vector<int>>& pick) {
+        int count=0;
+        int s=pick.size();
+        map<int,map<int,int>>freq;
+        for(int i=0;i<s;i++){
+            freq[pick[i][0]][pick[i][1]]++;
+        }
+        for(auto p:freq){
+            int m=0;
+            for(auto x:p.second){
+                m=max(m,x.second);
+            }
+            if(p.first<m)count++;
+        }
+        return count;
+    }
+};
