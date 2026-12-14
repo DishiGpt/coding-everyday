@@ -1,0 +1,19 @@
+class Solution {
+public:
+    int totalNumbers(vector<int>& digits) {
+        int n = digits.size();
+        unordered_set<int> seen;
+        for (int i = 0; i < n; i++) {
+            if (digits[i] == 0) continue;              // no leading zero
+            for (int j = 0; j < n; j++) {
+                if (j == i) continue;                  // each copy used once
+                for (int k = 0; k < n; k++) {
+                    if (k == i || k == j) continue;
+                    if (digits[k] % 2 != 0) continue;  // must be even
+                    seen.insert(digits[i] * 100 + digits[j] * 10 + digits[k]);
+                }
+            }
+        }
+        return seen.size();
+    }
+};
