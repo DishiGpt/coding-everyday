@@ -1,0 +1,23 @@
+class Solution {
+public:
+    int missingMultiple(vector<int>& nums, int k) {
+        set<int>muls;
+        int n=nums.size();
+        for(int i=0;i<n;i++){
+            muls.insert(nums[i]);
+        }
+        int ans;
+        int mul=k;
+        while(true){
+            if(muls.find(mul)!=muls.end()){
+                mul+=k;
+            }
+            else{
+                ans=mul;
+                break;
+            }
+        }
+        return ans;
+        
+    }
+};
