@@ -1,0 +1,23 @@
+class Solution {
+public:
+    int maxDigitRange(vector<int>& nums) {
+        int n=nums.size();
+        vector<int>range(n);
+        vector<string>digits(n);
+        int m=INT_MIN;
+        for(int i=0;i<n;i++){
+            digits[i]=to_string(nums[i]);
+            sort(digits[i].begin(),digits[i].end());
+            range[i]=digits[i].back()-digits[i].front();
+            m=max(m,range[i]);
+        }
+        int sum=0;
+        for(int i=0;i<n;i++){
+            if(range[i]==m){
+                sum+=nums[i];
+            }
+        }
+        return sum;
+
+    }
+};
