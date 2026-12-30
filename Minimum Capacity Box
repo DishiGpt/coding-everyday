@@ -1,0 +1,20 @@
+class Solution {
+public:
+    int minimumIndex(vector<int>& capacity, int itemSize) {
+        map<int,vector<int>>freq;
+        int n=capacity.size();
+        for(int i=0;i<n;i++){
+            freq[capacity[i]].push_back(i);
+        }
+        for(auto p:freq){
+            if(p.first>=itemSize){
+                int min_index=INT_MAX;
+                for(auto i:p.second){
+                    min_index=min(min_index,i);
+                }
+                return min_index;
+            }
+        }
+        return -1;
+    }
+};
