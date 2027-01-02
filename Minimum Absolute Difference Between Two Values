@@ -1,0 +1,24 @@
+class Solution {
+public:
+    int minAbsoluteDifference(vector<int>& nums) {
+        vector<int>one;
+        vector<int>two;
+        for(int i=0;i<nums.size();i++){
+            if(nums[i]==1){
+                one.push_back(i);
+            }
+            else if(nums[i]==2){
+                two.push_back(i);
+            }
+        }
+        int n1=one.size(),n2=two.size();
+        int m=INT_MAX;
+        for(int i=0;i<n1;i++){
+            for(int j=0;j<n2;j++){
+                m=min(m,abs(one[i]-two[j]));
+            }
+        }
+        if(m==INT_MAX)return -1;
+        return m;
+    }
+};
